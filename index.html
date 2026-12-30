@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090d18" />
+  <title>2027 — Your Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div><div id="backgroundArt" aria-hidden="true"></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="Planner home"><span class="brand-mark">✦</span><span>orbit<span class="brand-year">/27</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav id="nav" class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-page="home"><span>⌂</span><b>Home</b></button>
+        <button class="nav-item" data-page="calendar"><span>▦</span><b>Session calendar</b></button>
+        <button class="nav-item" data-page="exercise"><span>◈</span><b>Exercise</b></button>
+        <button class="nav-item" data-page="reading"><span>▤</span><b>Reading</b></button>
+        <button class="nav-item" data-page="study"><span>⌘</span><b>Study prep</b></button>
+        <button class="nav-item" data-page="trading"><span>⌁</span><b>Trading lab</b></button>
+        <button class="nav-item" data-page="budget"><span>₹</span><b>Budget</b></button>
+        <div class="side-label side-label-spaced">OVERVIEW</div>
+        <button class="nav-item" data-page="goals"><span>◎</span><b>Goals</b></button>
+        <button class="nav-item" data-page="progress"><span>▥</span><b>Progress</b></button>
+        <button class="nav-item" data-page="settings"><span>⚙</span><b>Settings</b></button>
+      </nav>
+      <div class="sidebar-bottom"><div class="profile"><div class="avatar">S</div><div><strong id="profileName">My space</strong><small>2027 workspace</small></div><span class="online-dot"></span></div></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar"><div class="crumb"><span class="crumb-dot"></span><span>YOUR PERSONAL SPACE</span><span class="slash">/</span><span id="crumbPage">HOME</span></div><div class="top-actions"><span class="date-pill" id="todayDate">2027</span><button class="icon-button" id="quickAdd" title="Quick add">＋</button><button class="icon-button" id="themeQuick" title="Toggle light/dark">◐</button></div></header>
+      <section id="pageContent" class="page-content" aria-live="polite"></section>
+      <footer class="footer"><span>ORBIT / 2027</span><span>Small steps. Visible progress.</span><span id="saveStatus">Saved locally</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <dialog id="quickDialog" class="modal"><form method="dialog" id="quickForm"><div class="modal-head"><div><div class="eyebrow">QUICK CAPTURE</div><h2>Add to today</h2></div><button class="icon-button close-dialog" aria-label="Close">×</button></div><label>What do you want to remember?<input id="quickText" placeholder="e.g. Revise rotational motion" required /></label><label>Category<select id="quickCategory"><option value="study">Study</option><option value="exercise">Exercise</option><option value="reading">Reading</option><option value="personal">Personal</option></select></label><button class="primary-button" type="submit">Add item <span>↗</span></button></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
